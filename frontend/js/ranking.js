@@ -22,6 +22,7 @@ function bandLabel(score) {
   if (score >= bands.possible) return "Possible match";
   return "Weak match";
 }
+
 function showPageMessage(text) {
   pageMessage.textContent = text;
   pageMessage.className = text ? "form-message error" : "form-message";
@@ -47,49 +48,6 @@ function makeChips(skills, extraClass) {
 }
 
 function makeBreakdown(breakdown) {
-  // Language hints from the NLP service. They are shown for the recruiter to check, and are not part of the score.
-  function makeHints(semantic) {
-    if (!semantic) return null;
-
-    const box = el("div");
-    box.appendChild(el("h4", "", "Language hints (for you to check)"));
-
-    if (typeof semantic.similarity === "number") {
-      box.appendChild(
-        el(
-          "div",
-          "cell-sub",
-          `Overall meaning match: ${semantic.similarity.toFixed(2)}`,
-        ),
-      );
-    }
-
-    const hints = [...(semantic.skillHints || [])]
-      .sort((a, b) => b.margin - a.margin)
-      .slice(0, 3);
-    hints.forEach((hint) => {
-      const item = el("div", "hint");
-      item.appendChild(el("strong", "", hint.skill));
-      item.appendChild(el("div", "cell-sub", `"${hint.line}"`));
-      item.appendChild(
-        el(
-          "div",
-          "cell-sub",
-          `similarity ${hint.similarity.toFixed(2)}, margin ${hint.margin.toFixed(2)}`,
-        ),
-      );
-      box.appendChild(item);
-    });
-
-    box.appendChild(
-      el(
-        "p",
-        "cell-sub",
-        "Check the line yourself. The model can confuse similar names, for example Java and JavaScript.",
-      ),
-    );
-    return box;
-  }
   const wrapper = el("div");
   if (!breakdown || breakdown.length === 0) {
     wrapper.appendChild(el("span", "cell-sub", "No breakdown available."));
@@ -109,6 +67,50 @@ function makeBreakdown(breakdown) {
     wrapper.appendChild(row);
   });
   return wrapper;
+}
+
+// Language hints from the NLP service. They are shown for the recruiter to check.
+function makeHints(semantic) {
+  if (!semantic) return null;
+
+  const box = el("div");
+  box.appendChild(el("h4", "", "Language hints (for you to check)"));
+
+  if (typeof semantic.similarity === "number") {
+    box.appendChild(
+      el(
+        "div",
+        "cell-sub",
+        `Overall meaning match: ${semantic.similarity.toFixed(2)}`,
+      ),
+    );
+  }
+
+  const hints = [...(semantic.skillHints || [])]
+    .sort((a, b) => b.margin - a.margin)
+    .slice(0, 3);
+  hints.forEach((hint) => {
+    const item = el("div", "hint");
+    item.appendChild(el("strong", "", hint.skill));
+    item.appendChild(el("div", "cell-sub", `"${hint.line}"`));
+    item.appendChild(
+      el(
+        "div",
+        "cell-sub",
+        `similarity ${hint.similarity.toFixed(2)}, margin ${hint.margin.toFixed(2)}`,
+      ),
+    );
+    box.appendChild(item);
+  });
+
+  box.appendChild(
+    el(
+      "p",
+      "cell-sub",
+      "Check the line yourself. The model can confuse similar names, for example Java and JavaScript.",
+    ),
+  );
+  return box;
 }
 
 // ----- Filtering and sorting -----
@@ -205,7 +207,7 @@ function renderResults(results) {
     row.appendChild(detailsCell);
     resultsBody.appendChild(row);
 
-    // Hidden details row (matched, missing, breakdown)
+    // Hidden details row (matched, missing, breakdown, language hints)
     const detailsRow = document.createElement("tr");
     detailsRow.className = "details-row";
     detailsRow.hidden = true;
@@ -343,6 +345,7 @@ async function runRanking() {
     runBtn.textContent = "Run ranking";
   }
 }
+
 async function loadJobs() {
   try {
     const data = await apiRequest("/jobs");
@@ -372,8 +375,6 @@ async function loadJobs() {
   }
 }
 
-jobSelect.addEventListener("change", () => loadRanking(jobSelect.value));
-runBtn.addEventListener("click", runRanking);
 const csvBtn = document.getElementById("csv-btn");
 const pdfBtn = document.getElementById("pdf-btn");
 
@@ -400,6 +401,8 @@ async function downloadReport(format, button) {
   }
 }
 
+jobSelect.addEventListener("change", () => loadRanking(jobSelect.value));
+runBtn.addEventListener("click", runRanking);
 csvBtn.addEventListener("click", () => downloadReport("csv", csvBtn));
 pdfBtn.addEventListener("click", () => downloadReport("pdf", pdfBtn));
 searchInput.addEventListener("input", applyFilters);
