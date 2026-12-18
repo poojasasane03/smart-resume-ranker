@@ -4,28 +4,8 @@ A full-stack web app that helps recruiters compare many resumes against a job de
 
 > The ranking is a guide for the recruiter, not a decision. It never uses a candidate's name, email, age, gender, religion or photo, and it never rejects anyone automatically.
 
-**Live demo:** [https://smart-resume-ranker-1-i773.onrender.com/](https://YOUR-LIVE-LINK)  
+**Live demo:** [https://smart-resume-ranker-1-i773.onrender.com/](https://smart-resume-ranker-1-i773.onrender.com/)  
 Sign-up on the demo needs an invite code (ask me for one). The demo runs on a free plan, so the **first page load can take about a minute** while the server wakes up. Please use sample resumes only.
-
-## Screenshots
-
-|                                                  |                                                       |
-| ------------------------------------------------ | ----------------------------------------------------- |
-| ![Landing page](docs/screenshots/01-landing.png) | ![Dashboard](docs/screenshots/02-dashboard.png)       |
-| ![Jobs](docs/screenshots/03-jobs.png)            | ![Upload](docs/screenshots/04-upload.png)             |
-| ![Ranking](docs/screenshots/05-ranking.png)      | ![Score breakdown](docs/screenshots/06-breakdown.png) |
-
-## Features
-
-- **Accounts:** recruiter sign-up and login with hashed passwords (bcrypt) and JWT tokens. Every recruiter only sees their own data.
-- **Jobs:** create, edit and delete jobs with required skills, optional skills and a minimum experience.
-- **Resume upload:** many PDF and DOCX files at once. Each file is checked by its real content (not only its name), by size and for duplicates. A bad file never stops the others.
-- **Information extraction:** name, email, skills, years of experience and education are read from the resume text.
-- **Ranking:** a weighted score with a full breakdown per candidate, plus matched and missing skills.
-- **Review tools:** search, minimum-score filter, sorting and a side-by-side comparison of two candidates.
-- **Dashboard:** real statistics from the database.
-- **Reports:** CSV and PDF export (the CSV is protected against spreadsheet formula injection).
-- **Language hints (experimental):** an optional Python service finds the resume line closest to a skill that exact matching missed. See [Limitations](#limitations).
 
 ## How the score works
 
@@ -77,7 +57,7 @@ smart-resume-ranker/
 │   └── scripts/       automated checks
 ├── frontend/          pages, styles and scripts
 ├── nlp-service/       optional Python service
-└── docs/screenshots/
+
 ```
 
 ## Run it on your computer
@@ -85,7 +65,7 @@ smart-resume-ranker/
 You need Node.js 22 or newer and a MongoDB database (a free MongoDB Atlas cluster is enough).
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/smart-resume-ranker.git
+git clone https://github.com/poojasasane03/smart-resume-ranker.git
 cd smart-resume-ranker/backend
 npm install
 ```
@@ -185,28 +165,7 @@ OCR for scanned resumes, a calibrated language-model score, cloud file storage, 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-MIT License
-
-Copyright (c) 2026 Pooja Sasane
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ## Author
 
-[Pooja Sasane] · [poojasasane2005@gmail.com]
+[Pooja Sasane] ·[Github] [https://github.com/poojasasane03/]
